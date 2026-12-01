@@ -187,6 +187,36 @@
   .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
   @media(max-width:720px){.two{grid-template-columns:1fr}}
 
+
+  /* ---------- work log (git graph) ---------- */
+  .glog-cmd{font-family:var(--mono);font-size:13px;color:var(--pine-soft);margin-top:26px}
+  .glog-cmd .p{color:var(--tang)}
+  .glog{position:relative;margin-top:22px;padding-left:46px}
+  .glog::before{content:"";position:absolute;left:15px;top:10px;bottom:10px;width:2px;background:var(--pine)}
+  .gc{position:relative;padding:0 0 38px}
+  .gc:last-child{padding-bottom:4px}
+  .gc .dot{position:absolute;left:-39px;top:6px;width:18px;height:18px;border-radius:50%;background:var(--bone);border:2.5px solid var(--pine)}
+  .gc.job .dot{background:var(--tang);border-color:var(--tang);box-shadow:0 0 0 5px rgba(255,90,42,.15)}
+  .gc.head .dot{background:var(--pine-mid);border-color:var(--pine-mid);animation:pulse 2s infinite}
+  .gc.school{padding-left:34px}
+  .gc.school::before{content:"";position:absolute;left:-30px;top:15px;width:52px;height:2px;background:var(--pine);opacity:.35}
+  .gc.school .dot{left:-5px;width:14px;height:14px;top:8px;border-style:dashed}
+  .gc .meta{font-family:var(--mono);font-size:12.5px;color:var(--pine-soft);display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .gc .sha{color:var(--tang)}
+  .gc .tag{font-family:var(--mono);font-size:11px;border:1.5px solid var(--pine);border-radius:999px;padding:1px 9px;color:var(--pine)}
+  .gc.job .tag{background:var(--pine);color:var(--bone)}
+  .gc h3{font-size:clamp(20px,2.6vw,26px);font-weight:800;letter-spacing:-.5px;margin-top:6px;line-height:1.2}
+  .gc h3 .at{color:var(--pine-soft);font-weight:500}
+  .gc.school h3{font-size:18px}
+  .gc .msg{color:var(--pine-soft);margin-top:6px;max-width:700px}
+  .gc ul{list-style:none;margin-top:12px;max-width:740px}
+  .gc li{position:relative;padding:7px 0 7px 22px;border-bottom:1px dashed var(--line);color:var(--pine-soft);font-size:16px}
+  .gc li::before{content:"+";position:absolute;left:2px;top:7px;font-family:var(--mono);color:var(--pine-mid);font-weight:600}
+  .gc li b{color:var(--pine)}
+  .gc .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+  .gc .chips span{font-family:var(--mono);font-size:11.5px;background:var(--bone-2);border:1px solid var(--line);border-radius:6px;padding:2px 8px;color:var(--pine-mid)}
+  @media(max-width:640px){.glog{padding-left:38px}.glog::before{left:11px}.gc .dot{left:-35px}.gc.school{padding-left:24px}.gc.school::before{left:-26px;width:40px}}
+
   /* architecture + schema diagrams */
   .diagram{border:1.5px solid var(--pine);border-radius:14px;background:var(--bone);padding:20px 18px 12px;margin:14px 0 6px}
   .diagram svg{width:100%;height:auto}
@@ -280,10 +310,11 @@
     <nav class="menu" aria-label="Sections">
       <a href="#hook"><span class="no">01</span><span class="t">the short version</span><span class="d">what i actually do all day</span></a>
       <a href="#lore"><span class="no">02</span><span class="t">how i ended up upstream</span><span class="d">the origin story</span></a>
-      <a href="#best"><span class="no">03</span><span class="t">best work</span><span class="d">problem → build → receipts</span></a>
-      <a href="#reps"><span class="no">04</span><span class="t">the reps</span><span class="d">the projects that built the muscle</span></a>
-      <a href="#paperwork"><span class="no">05</span><span class="t">the official stuff</span><span class="d">education &amp; certifications</span></a>
-      <a href="#contact"><span class="no">06</span><span class="t">say hi</span><span class="d">replies faster than a DAG retry</span></a>
+      <a href="#work"><span class="no">03</span><span class="t">the work log</span><span class="d">jobs, degrees, one branch</span></a>
+      <a href="#best"><span class="no">04</span><span class="t">best work</span><span class="d">problem → build → receipts</span></a>
+      <a href="#reps"><span class="no">05</span><span class="t">the reps</span><span class="d">the projects that built the muscle</span></a>
+      <a href="#paperwork"><span class="no">06</span><span class="t">the official stuff</span><span class="d">education &amp; certifications</span></a>
+      <a href="#contact"><span class="no">07</span><span class="t">say hi</span><span class="d">replies faster than a DAG retry</span></a>
       <a href="resume.pdf" target="_blank" rel="noopener"><span class="no">↓</span><span class="t">resume, the pdf</span><span class="d">for the recruiters in a hurry</span></a>
     </nav>
     <p class="menu-note">(pick whichever you're curious about — it'll take you there)</p>
@@ -332,9 +363,71 @@
   </div>
 </section>
 
+<section id="work">
+  <div class="wrap reveal">
+    <p class="kick">03 · the work log</p>
+    <h2>every job, every degree, one branch.</h2>
+    <p class="glog-cmd"><span class="p">$</span> git log --career --graph</p>
+    <div class="glog">
+
+      <div class="gc head">
+        <span class="dot"></span>
+        <div class="meta"><span class="sha">HEAD</span><span>now</span><span class="tag">open to work</span></div>
+        <h3>data engineer <span class="at">· austin, tx</span></h3>
+        <p class="msg">Looking for a team that cares whether the numbers are right, not just whether the job went green.</p>
+      </div>
+
+      <div class="gc school">
+        <span class="dot"></span>
+        <div class="meta"><span class="sha">merge</span><span>jun 2026</span><span class="tag">degree</span></div>
+        <h3>M.S., Data Analytics <span class="at">· Webster University</span></h3>
+      </div>
+
+      <div class="gc job">
+        <span class="dot"></span>
+        <div class="meta"><span class="sha">c41e7d2</span><span>aug 2025 → jun 2026</span><span class="tag">research assistant</span></div>
+        <h3>Data Analytics Research Assistant <span class="at">· Webster University</span></h3>
+        <p class="msg">Five faculty-led studies, and the data work underneath all of them.</p>
+        <ul>
+          <li><b>Cleaned and analysed 50K+ record study datasets</b> in Python and SQL, and cut data-prep time by 35%.</li>
+          <li><b>Made every analysis re-runnable:</b> documented the methodology so faculty could reproduce and review it, which cut re-analysis time by 40%.</li>
+          <li><b>Read the field first:</b> literature reviews across 30+ papers to find research gaps and shape the methods.</li>
+        </ul>
+        <div class="chips"><span>python</span><span>sql</span><span>pandas</span><span>statistics</span></div>
+      </div>
+
+      <div class="gc school">
+        <span class="dot"></span>
+        <div class="meta"><span class="sha">branch</span><span>aug 2024</span><span class="tag">moved to the US</span></div>
+        <h3>Started the M.S. <span class="at">· Webster University</span></h3>
+      </div>
+
+      <div class="gc job">
+        <span class="dot"></span>
+        <div class="meta"><span class="sha">9b2f0a6</span><span>jun 2022 → jul 2024</span><span class="tag">data engineer</span></div>
+        <h3>Data Engineer <span class="at">· Vivify Healthcare, Visakhapatnam</span></h3>
+        <p class="msg">Patient-monitoring data. It was about people's health, so "mostly right" wasn't an option.</p>
+        <ul>
+          <li><b>Built Python ETL pipelines</b> pulling from 6+ REST APIs and microservices into AWS S3 and SQL stores, which cut manual data prep by 40%.</li>
+          <li><b>Added automated data-quality checks</b> in SQL and Pandas across 12+ healthcare datasets, and data errors dropped 30%.</li>
+          <li><b>Shipped the reporting layer:</b> tables and dashboards on patient adherence and monitoring, used by 20+ care and operations staff.</li>
+        </ul>
+        <div class="chips"><span>python</span><span>sql</span><span>aws s3</span><span>rest apis</span><span>pandas</span></div>
+      </div>
+
+      <div class="gc school">
+        <span class="dot"></span>
+        <div class="meta"><span class="sha">init</span><span>2019 → 2023</span><span class="tag">degree</span></div>
+        <h3>B.Tech, Computer Science <span class="at">· Samskruthi Engineering College</span></h3>
+      </div>
+
+    </div>
+  </div>
+</section>
+
 <section id="best">
   <div class="wrap reveal">
-    <p class="kick">03 · best work</p>
+    <p class="kick">04 · best work</p>
     <h2>one proves it's right. one runs itself.</h2>
     <p class="lede">Two projects, fully defended: problem, build, receipts. These are the things I'd want to be interviewed about.</p>
 
@@ -511,7 +604,7 @@
 
 <section id="reps">
   <div class="wrap reveal">
-    <p class="kick">04 · the reps</p>
+    <p class="kick">05 · the reps</p>
     <h2>the projects that built the muscle.</h2>
 
     <article class="rep">
@@ -600,7 +693,7 @@
 
 <section id="paperwork">
   <div class="wrap reveal">
-    <p class="kick">05 · the official stuff</p>
+    <p class="kick">06 · the official stuff</p>
     <h2>education &amp; certifications.</h2>
     <p class="lede">Recruiters, this part's for you.</p>
     <div class="paper-grid">
@@ -622,7 +715,7 @@
 
 <section class="contact" id="contact">
   <div class="wrap reveal">
-    <p class="kick">06 · say hi</p>
+    <p class="kick">07 · say hi</p>
     <h2>got messy data and a pipeline worth building? we should talk.</h2>
     <div class="c-links">
       <a href="mailto:vishnumutha1410@gmail.com">email<span class="h">vishnumutha1410@gmail.com</span></a>
