@@ -73,6 +73,22 @@
   .hs .n{font-family:var(--mono);font-weight:600;font-size:26px;color:var(--pine)}
   .hs .n em{color:var(--tang);font-style:normal}
   .hs .l{font-family:var(--mono);font-size:11.5px;letter-spacing:1px;text-transform:uppercase;color:var(--pine-soft)}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:44px;align-items:end}
+  @media(max-width:980px){.hero-grid{grid-template-columns:1fr;gap:10px}}
+  .console{background:var(--pine);color:var(--bone);border-radius:16px;border:2px solid var(--pine);box-shadow:8px 8px 0 var(--tang);font-family:var(--mono);font-size:12.5px;line-height:1.75;overflow:hidden;margin-top:30px}
+  .console .ch{display:flex;align-items:center;gap:7px;padding:10px 14px;border-bottom:1px solid rgba(245,243,236,.14);color:rgba(245,243,236,.6);font-size:11.5px}
+  .console .ch i{width:9px;height:9px;border-radius:50%;background:rgba(245,243,236,.22);display:inline-block}
+  .console .ch i:first-child{background:var(--tang)}
+  .console .ch span{margin-left:6px}
+  .console pre{margin:0;padding:14px 16px 16px;font-family:inherit;white-space:pre-wrap;min-height:236px}
+  .console .ln{display:block;opacity:0;transform:translateY(3px);transition:opacity .25s,transform .25s}
+  .console .ln.on{opacity:1;transform:none}
+  .console .p{color:var(--tang)}
+  .console .k{color:#E9B949}
+  .console .ok{color:#7BE3B4;font-weight:600}
+  .console .dim{color:rgba(245,243,236,.55)}
+  .console .cap{border-top:1px solid rgba(245,243,236,.14);padding:9px 16px;font-size:11px;color:rgba(245,243,236,.55)}
+  @media(prefers-reduced-motion:reduce){.console .ln{opacity:1;transform:none;transition:none}}
 
   /* ---------- menu ---------- */
   .menu{margin:56px 0 12px;border-top:1.5px solid var(--pine)}
@@ -245,11 +261,20 @@
   <div class="wrap">
     <p class="hi">// hi, i'm —</p>
     <h1>vishnu vardhan<br><span class="accent">mutha.</span></h1>
+    <div class="hero-grid">
+    <div>
     <p class="sub">A <b>data engineer</b> based in Austin, TX, with an M.S. in Data Analytics from Webster University. I build the boring, load-bearing part of data — pipelines that ingest, transform, test, and ship on a schedule, <b>with nobody watching</b>. Dashboards get the applause; pipelines get the pager. I chose the pager.</p>
     <div class="hero-stats">
-      <div class="hs"><div class="n">1</div><div class="l">live pipeline, hourly</div></div>
-      <div class="hs"><div class="n">8<em>/8</em></div><div class="l">tests, every single run</div></div>
-      <div class="hs"><div class="n">0</div><div class="l">babysitting required</div></div>
+      <div class="hs"><div class="n">41.2<em>M</em></div><div class="l">rows through spark</div></div>
+      <div class="hs"><div class="n">0</div><div class="l">lost in chaos test</div></div>
+      <div class="hs"><div class="n">63</div><div class="l">dbt tests</div></div>
+    </div>
+    </div>
+    <aside class="console" aria-label="Chaos test results from nyc-trip-platform">
+      <div class="ch"><i></i><i></i><i></i><span>nyc-trip-platform · cdc</span></div>
+<pre id="chaos"><span class="ln"><span class="p">$</span> make -f Makefile.cdc cdc-chaos</span><span class="ln"><span class="k">kill -9</span> consumer  <span class="dim">mid-stream (1/3)</span></span><span class="ln"><span class="k">kill -9</span> consumer  <span class="dim">mid-stream (2/3)</span></span><span class="ln"><span class="k">kill -9</span> consumer  <span class="dim">mid-stream (3/3)</span></span><span class="ln"><span class="dim">checking every kafka offset...</span></span><span class="ln">events checked      3,319</span><span class="ln">missing offsets     <span class="ok">0</span></span><span class="ln">duplicates landed   <span class="ok">0</span></span><span class="ln">snowflake vs pg     <span class="ok">converged</span></span><span class="ln"><span class="ok">PASS</span> <span class="dim">· the drain did not lie</span></span></pre>
+      <div class="cap">numbers from the chaos test in the repo</div>
+    </aside>
     </div>
 
     <nav class="menu" aria-label="Sections">
@@ -267,7 +292,7 @@
 
 <div class="tape" aria-hidden="true">
   <div class="tape-in">
-    <span>[06:00] ingest 6 cities <b class="ok">ok</b></span><span>load snowflake.raw <b class="ok">ok</b></span><span>dbt run 3 models <b class="ok">ok</b></span><span>dbt test <b class="ok">8 passed</b> 0 failed</span><span>dag success · next run 07:00</span><span>[06:00] ingest 6 cities <b class="ok">ok</b></span><span>load snowflake.raw <b class="ok">ok</b></span><span>dbt run 3 models <b class="ok">ok</b></span><span>dbt test <b class="ok">8 passed</b> 0 failed</span><span>dag success · next run 07:00</span>
+    <span>[06:00] ingest 6 cities <b class="ok">ok</b></span><span>load snowflake.raw <b class="ok">ok</b></span><span>dbt run 3 models <b class="ok">ok</b></span><span>dbt test <b class="ok">8 passed</b> 0 failed</span><span>dag success · next run 07:00</span><span>spark curate 41,169,720 rows <b class="ok">ok</b></span><span>quarantine 1,476,748 rows · reason kept</span><span>cdc chaos: 3 kills · 0 lost · 0 dupes <b class="ok">pass</b></span><span>dbt test <b class="ok">63 passed</b></span><span>[06:00] ingest 6 cities <b class="ok">ok</b></span><span>load snowflake.raw <b class="ok">ok</b></span><span>dbt run 3 models <b class="ok">ok</b></span><span>dbt test <b class="ok">8 passed</b> 0 failed</span><span>dag success · next run 07:00</span><span>spark curate 41,169,720 rows <b class="ok">ok</b></span><span>quarantine 1,476,748 rows · reason kept</span><span>cdc chaos: 3 kills · 0 lost · 0 dupes <b class="ok">pass</b></span><span>dbt test <b class="ok">63 passed</b></span>
   </div>
 </div>
 
@@ -321,6 +346,32 @@
       <div class="case-body">
         <p class="ph">the problem</p>
         <p>Most broken pipelines don't crash. They report success while dropping rows, counting things twice, or loading timestamps a million times off. I wanted a platform where being wrong gets caught, not one that just runs.</p>
+
+        <p class="ph">the architecture</p>
+        <div class="diagram">
+          <svg viewBox="0 0 860 300" role="img" aria-label="Architecture: batch path from TLC parquet through S3 and PySpark into Snowflake, and a streaming path from Postgres through Debezium and Kafka into a consumer that writes to Snowflake, modelled in dbt, with Airflow orchestrating both">
+            <defs><marker id="ar2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#16281F"/></marker></defs>
+            <text class="dg-lab" x="14" y="20" fill="#4E6157">BATCH</text>
+            <rect class="dg-box" x="14" y="30" width="120" height="58" rx="9"/><text class="dg-t" x="26" y="54">TLC parquet</text><text class="dg-s" x="26" y="72">41M trips, 2024</text>
+            <rect class="dg-box raw" x="166" y="30" width="120" height="58" rx="9"/><text class="dg-t" x="178" y="54">S3 raw</text><text class="dg-s" x="178" y="72">as downloaded</text>
+            <rect class="dg-box" x="318" y="30" width="120" height="58" rx="9"/><text class="dg-t" x="330" y="54">PySpark</text><text class="dg-s" x="330" y="72">quality rules</text>
+            <rect class="dg-box" x="470" y="30" width="120" height="58" rx="9"/><text class="dg-t" x="482" y="54">S3 curated</text><text class="dg-s" x="482" y="72">clean partitions</text>
+            <text class="dg-lab" x="14" y="140" fill="#4E6157">STREAMING</text>
+            <rect class="dg-box" x="14" y="150" width="120" height="58" rx="9"/><text class="dg-t" x="26" y="174">Postgres</text><text class="dg-s" x="26" y="192">orders app, WAL</text>
+            <rect class="dg-box" x="166" y="150" width="120" height="58" rx="9"/><text class="dg-t" x="178" y="174">Debezium</text><text class="dg-s" x="178" y="192">kafka connect</text>
+            <rect class="dg-box" x="318" y="150" width="120" height="58" rx="9"/><text class="dg-t" x="330" y="174">Kafka</text><text class="dg-s" x="330" y="192">redpanda topics</text>
+            <rect class="dg-box" x="470" y="150" width="120" height="58" rx="9"/><text class="dg-t" x="482" y="174">Consumer</text><text class="dg-s" x="482" y="192">retry + DLQ</text>
+            <rect class="dg-box mart" x="650" y="60" width="196" height="118" rx="9"/><text class="dg-t" x="664" y="86">Snowflake + dbt</text><text class="dg-s" x="664" y="108">star schema</text><text class="dg-s" x="664" y="126">SCD Type 2 customers</text><text class="dg-s" x="664" y="144">63 tests</text><text class="dg-s" x="664" y="162">reconciled to source</text>
+            <path class="dg-line" d="M134 59 H162" marker-end="url(#ar2)"/><path class="dg-line" d="M286 59 H314" marker-end="url(#ar2)"/><path class="dg-line" d="M438 59 H466" marker-end="url(#ar2)"/>
+            <path class="dg-line" d="M134 179 H162" marker-end="url(#ar2)"/><path class="dg-line" d="M286 179 H314" marker-end="url(#ar2)"/><path class="dg-line" d="M438 179 H466" marker-end="url(#ar2)"/>
+            <path class="dg-line" d="M590 59 H620 V96 H646" marker-end="url(#ar2)"/><path class="dg-line" d="M590 179 H620 V142 H646" marker-end="url(#ar2)"/>
+            <path class="dg-line test" d="M378 88 V116"/><text class="dg-lab" x="388" y="114">bad rows → quarantine + reason</text>
+            <text class="dg-lab" x="440" y="234">chaos test: 3 kills · 0 lost · 0 dupes</text>
+            <rect x="14" y="250" width="832" height="34" rx="8" fill="none" stroke="#4E6157" stroke-width="1.5" stroke-dasharray="4 4"/>
+            <text class="dg-s" x="28" y="271" fill="#4E6157">ORCHESTRATION: Airflow runs both pipelines  ·  per-task retry policy  ·  GitHub Actions runs the test suite on every push</text>
+          </svg>
+          <p class="cap">Fig. — two ways data arrives, one warehouse, and a check at every hand-off.</p>
+        </div>
 
         <p class="ph">the build</p>
         <ol class="plan">
@@ -598,6 +649,14 @@
   var el = document.getElementById('mins');
   function tick(){ el.textContent = 60 - new Date().getMinutes(); }
   tick(); setInterval(tick, 30000);
+
+  // play back the chaos test, one line at a time
+  var lines = document.querySelectorAll('#chaos .ln');
+  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  lines.forEach(function(l, i){
+    if(still){ l.classList.add('on'); return; }
+    setTimeout(function(){ l.classList.add('on'); }, 400 + i * (i === 4 ? 700 : 380));
+  });
 
   // scroll reveals
   var io = new IntersectionObserver(function(es){
