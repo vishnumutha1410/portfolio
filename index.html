@@ -245,7 +245,7 @@
   <div class="wrap">
     <p class="hi">// hi, i'm —</p>
     <h1>vishnu vardhan<br><span class="accent">mutha.</span></h1>
-    <p class="sub">A <b>data engineer</b> based in Austin, TX, finishing an M.S. in Data Analytics at Webster University. I build the boring, load-bearing part of data — pipelines that ingest, transform, test, and ship on a schedule, <b>with nobody watching</b>. Dashboards get the applause; pipelines get the pager. I chose the pager.</p>
+    <p class="sub">A <b>data engineer</b> based in Austin, TX, with an M.S. in Data Analytics from Webster University. I build the boring, load-bearing part of data — pipelines that ingest, transform, test, and ship on a schedule, <b>with nobody watching</b>. Dashboards get the applause; pipelines get the pager. I chose the pager.</p>
     <div class="hero-stats">
       <div class="hs"><div class="n">1</div><div class="l">live pipeline, hourly</div></div>
       <div class="hs"><div class="n">8<em>/8</em></div><div class="l">tests, every single run</div></div>
@@ -255,7 +255,7 @@
     <nav class="menu" aria-label="Sections">
       <a href="#hook"><span class="no">01</span><span class="t">the short version</span><span class="d">what i actually do all day</span></a>
       <a href="#lore"><span class="no">02</span><span class="t">how i ended up upstream</span><span class="d">the origin story</span></a>
-      <a href="#best"><span class="no">03</span><span class="t">the one that runs itself</span><span class="d">problem → build → receipts</span></a>
+      <a href="#best"><span class="no">03</span><span class="t">best work</span><span class="d">problem → build → receipts</span></a>
       <a href="#reps"><span class="no">04</span><span class="t">the reps</span><span class="d">the projects that built the muscle</span></a>
       <a href="#paperwork"><span class="no">05</span><span class="t">the official stuff</span><span class="d">education &amp; certifications</span></a>
       <a href="#contact"><span class="no">06</span><span class="t">say hi</span><span class="d">replies faster than a DAG retry</span></a>
@@ -276,7 +276,7 @@
   <div class="wrap reveal">
     <p class="kick">01 · the short version</p>
     <h2>my code ran <span style="color:var(--tang);font-style:italic">24 times</span> today. i checked on it once.</h2>
-    <p class="lede">That's the job, in one line. I build data pipelines that don't need a human standing over them — they ingest fresh data, transform it, test it, and ship it on a schedule, recover on their own when a run fails, then do it again an hour later whether I'm at my desk or asleep. Everything below is proof of that one idea — with screenshots of the real thing, not a demo.</p>
+    <p class="lede">That's the job, in one line. I build data pipelines that don't need a human standing over them — they ingest fresh data, transform it, test it, and ship it on a schedule, recover on their own when a run fails, then do it again an hour later whether I'm at my desk or asleep. Everything below is proof of that one idea, with the code behind every claim.</p>
     <div class="hero-stats" style="margin-top:30px">
       <div class="hs"><div class="n">24<em>/day</em></div><div class="l">unattended pipeline runs</div></div>
       <div class="hs"><div class="n">6</div><div class="l">us cities monitored live</div></div>
@@ -310,10 +310,45 @@
 <section id="best">
   <div class="wrap reveal">
     <p class="kick">03 · best work</p>
-    <h2>the one that runs itself.</h2>
-    <p class="lede">One project, fully defended: problem, build, receipts. This is the thing I'd want to be interviewed about.</p>
+    <h2>one proves it's right. one runs itself.</h2>
+    <p class="lede">Two projects, fully defended: problem, build, receipts. These are the things I'd want to be interviewed about.</p>
 
     <div class="case">
+      <div class="case-head">
+        <h3>nyc-trip-platform</h3>
+        <span class="live">● batch + cdc · 41M rows · 63 dbt tests</span>
+      </div>
+      <div class="case-body">
+        <p class="ph">the problem</p>
+        <p>Most broken pipelines don't crash. They report success while dropping rows, counting things twice, or loading timestamps a million times off. I wanted a platform where being wrong gets caught, not one that just runs.</p>
+
+        <p class="ph">the build</p>
+        <ol class="plan">
+          <li><b>Batch.</b> All of 2024's NYC yellow taxi data, 41,169,720 trips, through PySpark into partitioned Parquet on S3, then into Snowflake and a dbt star schema.</li>
+          <li><b>Rules with receipts.</b> 11 quality rules written once as SQL predicates. Spark applies them and the DuckDB tests check the exact same strings, so the documented rule is the shipped rule. Bad rows are quarantined with the rule they failed, never dropped.</li>
+          <li><b>Streaming.</b> Change data capture from Postgres through Debezium and Kafka (Redpanda). Offsets commit only after the warehouse write, the sink merges on <code>topic:partition:offset</code>, and unparseable messages go to a dead-letter topic.</li>
+          <li><b>History.</b> An SCD Type 2 customer dimension built from before/after images, ordered by log sequence number instead of timestamps.</li>
+          <li><b>Proof.</b> A chaos test kills the consumer mid-stream and then checks every Kafka offset. Airflow runs both pipelines and CI runs on every push.</li>
+        </ol>
+
+        <p class="ph">the receipts</p>
+        <div class="receipts">
+          <div class="rc"><div class="n">41.2<em>M</em></div><div class="l">trip records processed</div></div>
+          <div class="rc"><div class="n">3.59<em>%</em></div><div class="l">quarantined with the failing rule, not dropped</div></div>
+          <div class="rc"><div class="n">0</div><div class="l">lost or duplicated events after 3 hard kills</div></div>
+          <div class="rc"><div class="n">63</div><div class="l">dbt tests against the warehouse</div></div>
+        </div>
+
+        <p class="ph">the bugs it caught</p>
+        <p>Every one of these reported success: timestamps loaded 1,000,000× off, a join that quietly dropped fact rows, a $335,550 fare that passed every Spark rule, and a consumer that exited 0 having written nothing. Each one showed up the same way, by computing the same number two different ways and comparing.</p>
+
+        <div class="case-links">
+          <a class="btn hot" href="https://github.com/vishnumutha1410/nyc-trip-platform" target="_blank" rel="noopener">read the code →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="case" style="margin-top:40px">
       <div class="case-head">
         <h3>wildfire-risk-pipeline</h3>
         <span class="live">● live · runs hourly · 8/8 tests passing</span>
@@ -353,16 +388,6 @@
           <p class="cap">Fig. 1 — the whole system on one line of sight. Raw stays raw; logic lives in dbt; nothing ships untested.</p>
         </div>
 
-        <div class="slot">
-          <div class="tag">[ dbt LINEAGE GRAPH — drop screenshot here ]</div>
-          <div class="how">Generate it: <code>dbt docs generate</code> → <code>dbt docs serve</code> → open the DAG/lineage view → screenshot <code>stg_air_weather → fct_fire_risk, fct_air_quality</code>. Save as <code>img/dbt_lineage.png</code>. This <em>shows</em> the layering I describe below instead of just claiming it.</div>
-        </div>
-
-        <div class="slot">
-          <div class="tag">[ fct_fire_risk.sql — drop screenshot/snippet here ]</div>
-          <div class="how">Screenshot the CASE logic that turns temperature + humidity + wind into the 0–100 score. Save as <code>img/fct_fire_risk_sql.png</code>. This is the one thing that proves I can actually model data, not just orchestrate it.</div>
-        </div>
-
         <p class="ph">the build</p>
         <ol class="plan">
           <li><b>Ingest hourly.</b> Python pulls live weather + air-quality data for 6 US cities from the Open-Meteo REST API and lands it in a Snowflake RAW schema with defined source-to-target mappings. Raw stays <b>immutable</b> — every output is reproducible from source.</li>
@@ -379,16 +404,6 @@
           <div class="rc"><div class="n">6</div><div class="l">US cities monitored in real time</div></div>
         </div>
 
-        <p class="ph">the proof (not screenshots of a demo — the actual thing running)</p>
-        <div class="shot">
-          <img src="img/airflow_dag.png" alt="Airflow UI showing the wildfire_risk_pipeline DAG scheduled @hourly, with the three tasks ingest_weather_and_air_quality, dbt_run and dbt_test, and a run history of 4 successes and 2 failures that recovered." loading="lazy" />
-          <div class="cap"><b>Fig. 2 — Airflow.</b> The real DAG, <code style="font-family:var(--mono)">@hourly</code>, three tasks in order. Note the run history: 4 green, 2 red. It <em>has</em> failed — and recovered on the built-in retry. A pipeline that's never failed just hasn't run long enough.</div>
-        </div>
-        <div class="shot">
-          <img src="img/snowflake_query.png" alt="Snowflake worksheet querying WILDFIRE_DB.ANALYTICS.FCT_FIRE_RISK, returning Denver and Phoenix at Extreme risk with scores 79.7 and 79.3, query time 412ms." loading="lazy" />
-          <div class="cap"><b>Fig. 3 — Snowflake.</b> Querying the actual mart: <code style="font-family:var(--mono)">FCT_FIRE_RISK</code> in the <code style="font-family:var(--mono)">ANALYTICS</code> schema. Denver 79.7, Phoenix 79.3, both Extreme — the numbers I quote above, straight from the warehouse. 412 ms.</div>
-        </div>
-
         <p class="ph">the parts a senior would ask about</p>
         <div class="depth">
           <details><summary>Data model — grain, dimensions, facts</summary>
@@ -398,7 +413,7 @@
             <div class="dd">The tests guard the two things that actually break this pipeline: <b>nulls</b> (a dropped API field silently poisons a score) and <b>out-of-range categories</b> (a risk level or health band that isn't in the allowed set means the scoring logic drifted). So: <code>not_null</code> on every column the score depends on, and <code>accepted_values</code> on the risk level and PM2.5 band. They run as the last DAG task — bad data fails the run instead of reaching a dashboard. What I <em>don't</em> test yet: unit tests on the Python extractor. That's the honest next gap (see roadmap).</div>
           </details>
           <details><summary>Failure handling & retries — what happens at 3am</summary>
-            <div class="dd">The DAG runs with <code>retries=1</code> and a <code>retry_delay</code> of 5 minutes, so a transient API blip self-heals without me. <code>catchup=False</code> — if a run is missed I want the <em>next</em> fresh hour, not a backfill stampede of stale weather. Raw landing is append-only and immutable, so a bad transformation never corrupts source data; I can rebuild every mart from RAW. Fig. 2 shows this isn't theoretical — two runs failed and the system carried on.</div>
+            <div class="dd">The DAG runs with <code>retries=1</code> and a <code>retry_delay</code> of 5 minutes, so a transient API blip self-heals without me. <code>catchup=False</code> — if a run is missed I want the <em>next</em> fresh hour, not a backfill stampede of stale weather. Raw landing is append-only and immutable, so a bad transformation never corrupts source data; I can rebuild every mart from RAW. This isn't theoretical: two runs have failed and the system carried on.</div>
           </details>
           <details><summary>Scalability — what I'd change at 100× the data</summary>
             <div class="dd">Today it's 6 cities and tiny volumes, deliberately. At 100× I'd switch the marts from full-refresh to <b>incremental dbt models</b> keyed on region + timestamp (only build new hours), partition/cluster the fact tables on the timestamp, and size the Snowflake warehouse up only for the transform window then auto-suspend — pay for compute by the second instead of leaving it on. The DAG structure doesn't change; that's the point of building it this way small.</div>
@@ -427,16 +442,11 @@
             <div class="dd">Credentials (Snowflake account, API access) live in <b>environment variables, never in the repo</b> — the <code>.gitignore</code> keeps profiles and secrets out of version control. Nothing sensitive is committed. Small thing, but a leaked warehouse key is the fastest way to fail a review, so it's deliberate.</div>
           </details>
           <details><summary>How I'd know it broke (observability, honestly)</summary>
-            <div class="dd">Today: the failed run is visible in the Airflow UI (Fig. 2), and <code>retries=1</code> heals the common transient case on its own. What I <em>don't</em> have yet is push alerting — I have to look. Production-grade would add dbt <code>source freshness</code> checks plus a failure notification (Slack/email on DAG failure). I'd rather name that gap than pretend a 6-city project has an on-call rotation.</div>
+            <div class="dd">Today: a failed run is visible in the Airflow UI, and <code>retries=1</code> heals the common transient case on its own. What I <em>don't</em> have yet is push alerting — I have to look. Production-grade would add dbt <code>source freshness</code> checks plus a failure notification (Slack/email on DAG failure). I'd rather name that gap than pretend a 6-city project has an on-call rotation.</div>
           </details>
           <details><summary>Roadmap — what ships next</summary>
             <div class="dd">In priority order: <b>idempotent ingestion</b> (dedup on region + timestamp); <b>failure alerting</b> + dbt <code>source freshness</code> so it tells me when it breaks instead of me checking; <b>unit tests</b> on the API client (pytest); a small <b>FastAPI</b> endpoint serving the latest scores as JSON so the marts have a real consumer; and <b>incremental models</b> once volume justifies it. None of these are hard — they're the difference between "runs" and "runs in production," and I know which line I'm on.</div>
           </details>
-        </div>
-
-        <div class="slot">
-          <div class="tag">[ GITHUB ACTIONS RUN — drop screenshot here ]</div>
-          <div class="how">Open your repo → Actions tab → a workflow run showing the dbt test job. Screenshot the green check (and if you've got a failed-then-fixed run, even better — same honesty as the Airflow shot). Save as <code>img/github_actions.png</code>. This is the last core claim on the page without a picture behind it.</div>
         </div>
 
         <div class="case-links">
@@ -454,7 +464,24 @@
     <h2>the projects that built the muscle.</h2>
 
     <article class="rep">
-      <div class="rep-top"><span class="no">01</span><h3>ipl-analysis</h3><span class="st">180,000+ records · 2026</span></div>
+      <div class="rep-top"><span class="no">01</span><h3>agentops</h3><span class="st">100K agent requests · 2026</span></div>
+      <p>Companies running a dozen AI agents can't answer simple questions: which model costs the most, which agent fails the most, which team spends what. AgentOps turns raw agent logs into those answers.</p>
+      <ul class="did">
+        <li><b>Medallion pipeline:</b> 100,000 agent requests from 500 users and 10 agents land in an S3 data lake, get validated in Pandas, and bulk-load into Snowflake.</li>
+        <li><b>Modelled in dbt:</b> 4 staging views, 2 dimensions and 2 fact tables for requests and cost, with 16 tests.</li>
+        <li><b>Actually served:</b> a FastAPI service with 8 endpoints and a Streamlit dashboard, both deployed on Render, with an hourly Airflow DAG for the refresh.</li>
+      </ul>
+      <div class="mini-receipts">
+        <div class="rc"><div class="n">100K</div><div class="l">agent requests modelled</div></div>
+        <div class="rc"><div class="n">16</div><div class="l">dbt tests</div></div>
+        <div class="rc"><div class="n">8</div><div class="l">api endpoints</div></div>
+        <div class="rc"><div class="n">live</div><div class="l">dashboard + api on render</div></div>
+      </div>
+      <p class="facts">python · s3 · snowflake · dbt · fastapi · streamlit · airflow · docker — <a href="https://agentops-dashboard.onrender.com" target="_blank" rel="noopener">live demo ↗</a> · <a href="https://github.com/vishnumutha1410/AgentOps" target="_blank" rel="noopener">github ↗</a></p>
+    </article>
+
+    <article class="rep">
+      <div class="rep-top"><span class="no">02</span><h3>ipl-analysis</h3><span class="st">180,000+ records · 2026</span></div>
       <p>Thirteen seasons of IPL cricket — two raw CSVs that didn't want to be joined. The interesting bugs in analytics are always upstream of the chart, so the work started there:</p>
       <ul class="did">
         <li><b>Profiled both datasets first</b> — found and fixed join-key mismatches between the match file and the ball-by-ball file <em>before</em> a single aggregation ran.</li>
@@ -476,7 +503,7 @@
     </article>
 
     <article class="rep">
-      <div class="rep-top"><span class="no">02</span><h3>netflix-analysis</h3><span class="st">8,800+ titles · 2025</span></div>
+      <div class="rep-top"><span class="no">03</span><h3>netflix-analysis</h3><span class="st">8,800+ titles · 2025</span></div>
       <p>The full Netflix catalog, 2008–2021 — 8,800+ titles of inconsistent, gap-riddled data, turned into answers about how the library actually grew:</p>
       <ul class="did">
         <li><b>Cleaned and transformed the raw catalog</b> with Pandas — missing values, inconsistent formats, multi-value genre fields split for analysis.</li>
@@ -498,7 +525,7 @@
     </article>
 
     <article class="rep">
-      <div class="rep-top"><span class="no">03</span><h3>driver-drowsiness-detection</h3><span class="st">93% accuracy · academic, 2023</span></div>
+      <div class="rep-top"><span class="no">04</span><h3>driver-drowsiness-detection</h3><span class="st">93% accuracy · academic, 2023</span></div>
       <p>A real-time safety system: a CNN watching live video for driver fatigue, and sounding the alarm before it becomes a headline.</p>
       <ul class="did">
         <li><b>Built a CNN with TensorFlow/Keras</b> trained to read the signs of fatigue from video frames.</li>
